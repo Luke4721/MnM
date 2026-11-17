@@ -19,6 +19,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, pac
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
   const [isSuccess, setIsSuccess] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const travelTypes = ['Leisure', 'Adventure', 'Honeymoon', 'Family'];
   const budgets = ['Budget', 'Standard', 'Premium', 'Luxury'];
@@ -27,41 +28,33 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, pac
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    const API_URL = 'https://p86hnz1tyf.execute-api.us-east-1.amazonaws.com/prod/enquiries'; // Replace with actual AWS API URL for enquiries
-
-    const enquiryData = {
-      id: Date.now().toString(),
-      name,
-      email,
-      phone,
-      packageName: `${packageName}${variantName ? ' - ' + variantName : ''}`,
-      travelType,
-      budget,
-      travelers,
-      message,
-      timestamp: new Date().toISOString()
-    };
+    if (isSubmitting) return;
+    setIsSubmitting(true);
 
     try {
-      // If placeholder, we simulate success
-      if (API_URL.includes('PLACEHOLDER')) {
-        console.log('Simulated API Call to AWS with data:', enquiryData);
-        // Fallback for testing: still open mail client if they haven't set up the API yet
-        const subject = `Enquiry for ${packageName}${variantName ? ' - ' + variantName : ''}`;
-        const body = `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nPackage: ${packageName}\nTravel Type: ${travelType}\nBudget: ${budget}\nTravelers: ${travelers}\n\nSpecial Requests:\n${message}`;
-        window.location.href = `mailto:bharatreviews.mnm@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      } else {
-        const response = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(enquiryData)
-        });
-        if (!response.ok) throw new Error('API Error');
-      }
+      // Same endpoint as the concierge form: saves the lead and emails the team
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          message,
+          packageName: `${packageName}${variantName ? ' - ' + variantName : ''}`,
+          travelType,
+          budget,
+          travelers,
+        }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) throw new Error(data.error || 'API Error');
       setIsSuccess(true);
     } catch (err) {
       console.error('Failed to submit enquiry:', err);
-      alert('Failed to send enquiry. Please try again or email bharatreviews.mnm@gmail.com directly.');
+      alert('Failed to send enquiry. Please try again or email concierge@mnmtravels.com directly.');
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -87,7 +80,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, pac
           initial={{ scale: 0.95, opacity: 0, y: 20 }}
           animate={{ scale: 1, opacity: 1, y: 0 }}
           exit={{ scale: 0.95, opacity: 0, y: 20 }}
-          className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-white/10 p-6 md:p-8"
+          data-lenis-prevent
+          className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto overscroll-contain bg-white dark:bg-zinc-900 rounded-3xl shadow-2xl border border-gray-200 dark:border-white/10 p-6 md:p-8"
         >
           <button 
             onClick={handleClose}
@@ -103,7 +97,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, pac
               </div>
               <h3 className="text-2xl font-bold text-gray-900 dark:text-white">Thank You!</h3>
               <p className="text-gray-500 dark:text-gray-400 max-w-md mx-auto">
-                Your email client has been opened. We look forward to helping you plan your perfect trip!
+                Your enquiry has been sent. Our team will contact you shortly to plan your perfect trip!
               </p>
               <button 
                 onClick={handleClose}
@@ -240,9 +234,10 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, pac
 
             <button 
               type="submit"
-              className="w-full py-4 rounded-xl bg-[#FF9933] text-white font-bold text-lg shadow-lg shadow-[#FF9933]/30 hover:-translate-y-0.5 hover:shadow-[#FF9933]/40 transition-all duration-300 flex items-center justify-center gap-2"
+              disabled={isSubmitting}
+              className="w-full disabled:opacity-60 disabled:cursor-not-allowed py-4 rounded-xl bg-[#FF9933] text-white font-bold text-lg shadow-lg shadow-[#FF9933]/30 hover:-translate-y-0.5 hover:shadow-[#FF9933]/40 transition-all duration-300 flex items-center justify-center gap-2"
             >
-              Send Enquiry <Send size={20} />
+              {isSubmitting ? 'Sending...' : 'Send Enquiry'} <Send size={20} />
             </button>
           </form>
             </>

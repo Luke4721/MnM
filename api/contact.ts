@@ -73,6 +73,11 @@ interface ContactPayload {
   destination?: string;
   message?: string;
   honeypot?: string;
+  // Set by the package EnquiryModal; absent for the concierge form
+  packageName?: string;
+  travelType?: string;
+  budget?: string;
+  travelers?: string;
   assignedHelper?: {
     name?: string;
     email?: string;
@@ -136,6 +141,12 @@ export default async function handler(
     const destination = (body.destination || '').trim();
     const message = (body.message || '').trim();
     const helper = body.assignedHelper;
+    const packageName = (body.packageName || '').trim();
+    const tripDetails = packageName
+      ? `Travel type: ${body.travelType || '-'} | Budget: ${body.budget || '-'} | Travelers: ${body.travelers || '-'}`
+      : '';
+    const esc = (s: string) =>
+      s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
     if (!name) {
       return sendJson(res, 400, { success: false, error: 'Full name is required.' });
@@ -155,18 +166,22 @@ export default async function handler(
       name,
       email,
       phone,
-      packageName: `Concierge: ${destination || 'Custom Itinerary'}`,
-      destination: destination || 'Custom Itinerary',
+      packageName: packageName || `Concierge: ${destination || 'Custom Itinerary'}`,
+      destination: destination || packageName || 'Custom Itinerary',
+      travelType: body.travelType || '',
+      budget: body.budget || '',
+      travelers: body.travelers || '',
       assignedHelper: helper?.name || 'Concierge Desk',
       helperEmail: helper?.email || FALLBACK_CONCIERGE_EMAIL,
       helperPhone: helper?.phone || '',
       message:
         message ||
+        (packageName && `Package enquiry for ${packageName}. ${tripDetails}`) ||
         `Customer requested concierge consultation for ${destination || 'Custom Journey'}. Assigned specialist: ${
           helper?.name || 'Concierge Team'
         } (${helper?.email || FALLBACK_CONCIERGE_EMAIL}).`,
       timestamp,
-      source: 'concierge_contact_form',
+      source: packageName ? 'package_enquiry_modal' : 'concierge_contact_form',
     };
 
     // 1. Save Lead to AWS DynamoDB via enquiries API
@@ -194,15 +209,16 @@ export default async function handler(
       try {
         const recipient = helper?.email || FALLBACK_CONCIERGE_EMAIL;
         const emailBody = `
-          <h2>New Concierge Travel Inquiry</h2>
-          <p>A new lead has been submitted through the Monks & Monkeys website contact form.</p>
+          <h2>New ${packageName ? 'Package' : 'Concierge Travel'} Inquiry</h2>
+          <p>A new lead has been submitted through the Monks & Monkeys website.</p>
           <hr />
-          <p><strong>Customer Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email || 'Not provided'}</p>
-          <p><strong>Phone:</strong> ${phone || 'Not provided'}</p>
-          <p><strong>Destination / Type:</strong> ${destination || 'Custom Itinerary'}</p>
-          <p><strong>Assigned Specialist:</strong> ${helper?.name || 'General Concierge'} (${recipient})</p>
-          <p><strong>Message / Notes:</strong> ${message || 'None'}</p>
+          <p><strong>Customer Name:</strong> ${esc(name)}</p>
+          <p><strong>Email:</strong> ${esc(email) || 'Not provided'}</p>
+          <p><strong>Phone:</strong> ${esc(phone) || 'Not provided'}</p>
+          <p><strong>${packageName ? 'Package' : 'Destination / Type'}:</strong> ${esc(packageName || destination || 'Custom Itinerary')}</p>
+          ${tripDetails ? `<p><strong>Trip:</strong> ${esc(tripDetails)}</p>` : ''}
+          <p><strong>Assigned Specialist:</strong> ${esc(helper?.name || 'General Concierge')} (${esc(recipient)})</p>
+          <p><strong>Message / Notes:</strong> ${esc(message) || 'None'}</p>
           <p><strong>Submitted At:</strong> ${timestamp}</p>
         `;
 
@@ -215,7 +231,8 @@ export default async function handler(
           body: JSON.stringify({
             from: process.env.RESEND_FROM_EMAIL || 'Monks & Monkeys <onboarding@resend.dev>',
             to: [recipient],
-            subject: `New Trip Lead: ${name} (${destination || 'Travel Inquiry'})`,
+            reply_to: email || undefined,
+            subject: `New Trip Lead: ${name} (${packageName || destination || 'Travel Inquiry'})`,
             html: emailBody,
           }),
         });
