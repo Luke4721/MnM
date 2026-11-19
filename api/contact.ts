@@ -2,7 +2,9 @@ import type { IncomingMessage, ServerResponse } from 'node:http';
 
 const ENQUIRIES_API_URL =
   'https://p86hnz1tyf.execute-api.us-east-1.amazonaws.com/prod/enquiries';
-const FALLBACK_CONCIERGE_EMAIL = 'concierge@mnmtravels.com';
+// concierge@mnmtravels.com has no mailbox (bounced), so default to the sales desk
+const FALLBACK_CONCIERGE_EMAIL = 'sales@mnmtravels.in';
+const DOMESTIC_LEADS_EMAIL = 'tour@mnmtravels.in';
 
 // Basic in-memory IP rate limiter: 10 requests per 60 seconds
 const ipRateMap = new Map<string, { count: number; expiresAt: number }>();
@@ -75,6 +77,7 @@ interface ContactPayload {
   honeypot?: string;
   // Set by the package EnquiryModal; absent for the concierge form
   packageName?: string;
+  isInternational?: boolean;
   travelType?: string;
   budget?: string;
   travelers?: string;
@@ -207,7 +210,11 @@ export default async function handler(
     let emailSent = false;
     if (resendApiKey) {
       try {
-        const recipient = helper?.email || FALLBACK_CONCIERGE_EMAIL;
+        const recipient = packageName
+          ? body.isInternational
+            ? FALLBACK_CONCIERGE_EMAIL
+            : DOMESTIC_LEADS_EMAIL
+          : helper?.email || FALLBACK_CONCIERGE_EMAIL;
         const emailBody = `
           <h2>New ${packageName ? 'Package' : 'Concierge Travel'} Inquiry</h2>
           <p>A new lead has been submitted through the Monks & Monkeys website.</p>

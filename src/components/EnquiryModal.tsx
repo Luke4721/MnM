@@ -8,9 +8,10 @@ interface EnquiryModalProps {
   onClose: () => void;
   packageName: string;
   variantName?: string;
+  isInternational?: boolean;
 }
 
-export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, packageName, variantName }) => {
+export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, packageName, variantName, isInternational }) => {
   const [travelType, setTravelType] = useState('Leisure');
   const [budget, setBudget] = useState('Standard');
   const [travelers, setTravelers] = useState('2');
@@ -42,6 +43,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, pac
           phone,
           message,
           packageName: `${packageName}${variantName ? ' - ' + variantName : ''}`,
+          isInternational,
           travelType,
           budget,
           travelers,
@@ -52,7 +54,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, pac
       setIsSuccess(true);
     } catch (err) {
       console.error('Failed to submit enquiry:', err);
-      alert('Failed to send enquiry. Please try again or email concierge@mnmtravels.com directly.');
+      alert('Failed to send enquiry. Please try again or email sales@mnmtravels.in directly.');
     } finally {
       setIsSubmitting(false);
     }

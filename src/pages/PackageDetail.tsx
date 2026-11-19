@@ -670,6 +670,7 @@ export const PackageDetail: React.FC = () => {
         onClose={() => setIsModalOpen(false)}
         packageName={pkg.title ?? pkg.name ?? 'Package'}
         variantName={activeVariant?.name}
+        isInternational={[pkg.category, pkg.type].some((v) => String(v ?? '').toLowerCase() === 'international')}
       />
     </PageTransition>
   );
