@@ -31,7 +31,7 @@ import {
 } from '../lib/blogs';
 import { useSeo } from '../lib/useSeo';
 import { scrollToTop } from '../components/SmoothScroll';
-import { SOCIAL_LINKS } from '../components/SocialLinks';
+import { useSocialLinks } from '../components/SocialLinks';
 import { Footer } from '../components/Footer';
 
 interface BlogFaqAccordionProps {
@@ -218,6 +218,7 @@ export const BlogImageSlideshow: React.FC<BlogImageSlideshowProps> = ({ images, 
 export const BlogPost: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
+  const socialLinks = useSocialLinks();
   const [copied, setCopied] = useState(false);
 
   const localBlog = blogBySlug(slug);
@@ -438,7 +439,7 @@ export const BlogPost: React.FC = () => {
         >
           {/* Social Links sidebar - sticky on desktop (icons only, Instagram / Facebook / YouTube) */}
           <div className="hidden lg:flex flex-col gap-3 absolute -left-20 top-16 sticky-share">
-            {SOCIAL_LINKS.map((link) => (
+            {socialLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
@@ -478,7 +479,7 @@ export const BlogPost: React.FC = () => {
 
           {/* Mobile Social Links (icons only, Instagram / Facebook / YouTube) */}
           <div className="mt-12 pt-8 border-t border-gray-200 dark:border-white/10 lg:hidden flex justify-center items-center gap-3">
-            {SOCIAL_LINKS.map((link) => (
+            {socialLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}

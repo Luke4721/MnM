@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 
 export interface SocialLink {
   name: string;
@@ -87,6 +87,31 @@ export const SOCIAL_LINKS: SocialLink[] = [
   },
 ];
 
+// Admin → Settings is the source of truth; the hrefs above are only fallbacks.
+let settingsPromise: Promise<Record<string, string>> | null = null;
+const loadSettings = () =>
+  (settingsPromise ??= fetch('/api/admin/site-config?section=settings')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((j) => j?.data ?? {})
+    .catch(() => ({})));
+
+export function useSocialLinks(): SocialLink[] {
+  const [links, setLinks] = useState(SOCIAL_LINKS);
+  useEffect(() => {
+    let live = true;
+    loadSettings().then((s) => {
+      if (!live) return;
+      setLinks(
+        SOCIAL_LINKS.map((l) => ({ ...l, href: s[l.name.toLowerCase()]?.trim() || l.href }))
+      );
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+  return links;
+}
+
 export interface SocialLinksProps {
   className?: string;
   iconSize?: number;
@@ -98,9 +123,10 @@ export const SocialLinks: React.FC<SocialLinksProps> = ({
   iconSize = 18,
   itemClassName = 'hover:text-[#D97736] transition-colors',
 }) => {
+  const links = useSocialLinks();
   return (
     <div className={className}>
-      {SOCIAL_LINKS.map(({ name, href, ariaLabel, icon }) => (
+      {links.map(({ name, href, ariaLabel, icon }) => (
         <a
           key={name}
           href={href}
