@@ -210,7 +210,7 @@ export const AdminSettings: React.FC = () => {
               label="Alternate / Landline Phone"
               value={settings.altPhone}
               onChange={(e) => handleChange('altPhone', e.target.value)}
-              placeholder="+91-11-35919499"
+              placeholder="+91-8800666299"
               iconLeft={<Phone size={14} className="text-gray-400" />}
             />
           </div>
@@ -221,7 +221,7 @@ export const AdminSettings: React.FC = () => {
               required
               value={settings.conciergeEmail}
               onChange={(e) => handleChange('conciergeEmail', e.target.value)}
-              placeholder="concierge@mnmtravels.com"
+              placeholder="sales@mnmtravels.in"
               iconLeft={<Mail size={14} className="text-gray-400" />}
               helperText="Destination leads from the Contact page fallback to this inbox."
             />
@@ -271,7 +271,7 @@ export const AdminSettings: React.FC = () => {
               label="Facebook Page URL"
               value={settings.facebook}
               onChange={(e) => handleChange('facebook', e.target.value)}
-              placeholder="https://www.facebook.com/share/1DjLJ112BB/"
+              placeholder="https://www.facebook.com/monksandmonkeys.travels"
               iconLeft={<Globe size={14} className="text-gray-400" />}
             />
           </div>
@@ -280,7 +280,7 @@ export const AdminSettings: React.FC = () => {
             label="YouTube Channel URL"
             value={settings.youtube}
             onChange={(e) => handleChange('youtube', e.target.value)}
-            placeholder="https://youtube.com/@monksandmonkeystravels?si=200OlrPcBr_-ddwj"
+            placeholder="https://youtube.com/@monks_n_monkeys.travels"
             iconLeft={<Globe size={14} className="text-gray-400" />}
           />
         </Card>

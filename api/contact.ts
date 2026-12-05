@@ -78,6 +78,7 @@ interface ContactPayload {
   // Set by the package EnquiryModal; absent for the concierge form
   packageName?: string;
   isInternational?: boolean;
+  newsletter?: boolean;
   travelType?: string;
   budget?: string;
   travelers?: string;
@@ -144,8 +145,9 @@ export default async function handler(
     const destination = (body.destination || '').trim();
     const message = (body.message || '').trim();
     const helper = body.assignedHelper;
-    const packageName = (body.packageName || '').trim();
-    const tripDetails = packageName
+    const isNewsletter = body.newsletter === true;
+    const packageName = isNewsletter ? 'Newsletter Subscription' : (body.packageName || '').trim();
+    const tripDetails = packageName && !isNewsletter
       ? `Travel type: ${body.travelType || '-'} | Budget: ${body.budget || '-'} | Travelers: ${body.travelers || '-'}`
       : '';
     const esc = (s: string) =>
@@ -153,6 +155,9 @@ export default async function handler(
 
     if (!name) {
       return sendJson(res, 400, { success: false, error: 'Full name is required.' });
+    }
+    if (isNewsletter && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return sendJson(res, 400, { success: false, error: 'A valid email address is required.' });
     }
     if (!email && !phone) {
       return sendJson(res, 400, {
@@ -179,12 +184,13 @@ export default async function handler(
       helperPhone: helper?.phone || '',
       message:
         message ||
+        (isNewsletter && 'Subscribed to the travel offers newsletter.') ||
         (packageName && `Package enquiry for ${packageName}. ${tripDetails}`) ||
         `Customer requested concierge consultation for ${destination || 'Custom Journey'}. Assigned specialist: ${
           helper?.name || 'Concierge Team'
         } (${helper?.email || FALLBACK_CONCIERGE_EMAIL}).`,
       timestamp,
-      source: packageName ? 'package_enquiry_modal' : 'concierge_contact_form',
+      source: isNewsletter ? 'newsletter_signup' : packageName ? 'package_enquiry_modal' : 'concierge_contact_form',
     };
 
     // 1. Save Lead to AWS DynamoDB via enquiries API
@@ -210,7 +216,9 @@ export default async function handler(
     let emailSent = false;
     if (resendApiKey) {
       try {
-        const recipient = packageName
+        const recipient = isNewsletter
+          ? FALLBACK_CONCIERGE_EMAIL
+          : packageName
           ? body.isInternational
             ? FALLBACK_CONCIERGE_EMAIL
             : DOMESTIC_LEADS_EMAIL

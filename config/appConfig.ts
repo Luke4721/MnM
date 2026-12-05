@@ -43,7 +43,7 @@ export const PUBLIC_SITE_URL: string =
 
 export const CONTACT_EMAIL: string =
   getEnv('CONTACT_EMAIL') ??
-  'concierge@mnmtravels.com';
+  'sales@mnmtravels.in';
 
 export const PACKAGES_API_URL: string =
   getEnv('VITE_PACKAGES_API_URL', 'PACKAGES_API_URL') ??

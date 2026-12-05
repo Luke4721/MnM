@@ -160,14 +160,15 @@ export const Blog: React.FC = () => {
         </p>
 
         {/* Grid: 3 cols desktop, 2 tablet, 1 mobile */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* flex-wrap + justify-center keeps a short last row centred instead of left-aligned */}
+        <div className="flex flex-wrap justify-center gap-8">
           {pageBlogs.map((blog, idx) => (
             <motion.div
               key={blog.id}
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: Math.min(idx, 6) * 0.06 }}
-              className="h-full"
+              className="w-full md:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)]"
             >
               <Link
                 to={`/blog/${blog.slug}`}

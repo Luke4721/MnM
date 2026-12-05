@@ -120,19 +120,29 @@ export const ConciergeForm: React.FC = () => {
                 Inquiry Received!
               </h3>
               <p className="text-gray-600 dark:text-gray-300 mt-2 max-w-md mx-auto text-sm leading-relaxed">
-                Thank you, <strong className="text-gray-900 dark:text-white">{formData.name}</strong>.
-                Our concierge specialist{' '}
-                <strong className="text-[#FF9933]">
-                  {assignedHelper?.name || 'Lead Specialist'}
-                </strong>{' '}
-                has received your request for{' '}
+                Thank you for choosing Monks &amp; Monkeys Travels! Your enquiry for{' '}
                 <strong className="text-gray-900 dark:text-white">
                   {formData.destination || 'your custom journey'}
                 </strong>{' '}
-                and will reach out to you shortly at{' '}
-                <strong className="text-gray-900 dark:text-white">
-                  {formData.email || formData.phone}
-                </strong>.
+                has been successfully received. Our travel specialist,{' '}
+                <strong className="text-[#FF9933]">
+                  {assignedHelper?.name || 'our team'}
+                </strong>
+                , will get in touch with you shortly to assist you with your travel plans.
+              </p>
+              <p className="text-gray-600 dark:text-gray-300 mt-3 max-w-md mx-auto text-sm leading-relaxed">
+                For any assistance, write to us at{' '}
+                <strong className="text-gray-900 dark:text-white">sales@mnmtravels.in</strong>
+                {assignedHelper?.phone && (
+                  <>
+                    , WhatsApp:{' '}
+                    <strong className="text-gray-900 dark:text-white">{assignedHelper.phone}</strong>
+                  </>
+                )}
+                .
+              </p>
+              <p className="text-xs font-semibold tracking-wide text-gray-500 dark:text-gray-400 mt-4">
+                Monks &amp; Monkeys Travels. Culture to Adventure
               </p>
             </div>
 
@@ -142,7 +152,7 @@ export const ConciergeForm: React.FC = () => {
                   Assigned Travel Concierge:
                 </p>
                 <p className="text-gray-900 dark:text-white font-medium">
-                  {assignedHelper.name} ({assignedHelper.type})
+                  {assignedHelper.name}
                 </p>
                 <p className="text-gray-600 dark:text-zinc-400">
                   Email: {assignedHelper.email} | Phone: {assignedHelper.phone}

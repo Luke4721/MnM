@@ -30,21 +30,51 @@
   const MATCH_THRESHOLD = 50;  // minimum % of query tokens an FAQ must cover
   const HISTORY_LIMIT = 200;   // in-memory message-history cap
 
-  const GREETING = "Hello! I'm the MNM Concierge. How can I help you today?";
+  const GREETING = "Hello! Welcome to Monks & Monkeys Travels 👋 I'm your travel assistant. How can I help you plan your trip today?";
 
   /* ----------------------------------------------------------------
    * Direct-contact block — phone · email · WhatsApp.
    * Numbers are the ones published on the Contact page. WhatsApp uses
    * the click-to-chat API (wa.me) and always opens in a new tab.
    * ---------------------------------------------------------------- */
-  const PHONE_PRIMARY = { display: '+91-11-35919499', tel: '+911135919499' };
-  const PHONE_SECONDARY = { display: '+91-11-35537525', tel: '+911135537525' };
-  const CONTACT_EMAIL = 'concierge@mnmtravels.com';
+  // Defaults; replaced at load by the admin "Settings" values (phone, altPhone,
+  // email) so contact details are edited in one place: Admin → Settings.
+  const PHONE_PRIMARY = { display: '+91-8800666299', tel: '+918800666299' };
+  const PHONE_SECONDARY = { display: '+91-9310763436', tel: '+919310763436' };
+  const CONTACT = { email: 'sales@mnmtravels.in' };
 
   const WHATSAPP_NUMBERS = [
-    { display: '+91-11-35919499', link: 'https://wa.me/911135919499' },
-    { display: '+91-11-35537525', link: 'https://wa.me/911135537525' }
+    { display: PHONE_PRIMARY.display, link: 'https://wa.me/918800666299' },
+    { display: PHONE_SECONDARY.display, link: 'https://wa.me/919310763436' }
   ];
+
+  function applyPhone(target, value, waIndex) {
+    var digits = String(value || '').replace(/\D/g, '');
+    if (!digits) return;
+    if (digits.length === 10) digits = '91' + digits;
+    target.display = String(value).trim();
+    target.tel = '+' + digits;
+    WHATSAPP_NUMBERS[waIndex] = { display: target.display, link: 'https://wa.me/' + digits };
+  }
+
+  function applySettings(s) {
+    if (!s) return;
+    applyPhone(PHONE_PRIMARY, s.phone, 0);
+    applyPhone(PHONE_SECONDARY, s.altPhone, 1);
+    if (s.conciergeEmail || s.email) CONTACT.email = (s.conciergeEmail || s.email).trim();
+    var mail = document.querySelector('#mnm-chatbot-root .mnm-footer-mail');
+    if (mail) {
+      mail.href = 'mailto:' + CONTACT.email;
+      mail.textContent = CONTACT.email;
+    }
+  }
+
+  try {
+    fetch('/api/admin/site-config?section=settings')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && j.data) applySettings(j.data); })
+      .catch(function () { /* keep defaults */ });
+  } catch (e) { /* keep defaults */ }
 
   // Official WhatsApp glyph — Lucide ships no brand marks, so the icon is
   // inlined (inherits the button's colour via currentColor).
@@ -77,21 +107,25 @@
       '📞 <a href="tel:' + PHONE_PRIMARY.tel + '">' + PHONE_PRIMARY.display + '</a>' +
       ' &middot; ' +
       '<a href="tel:' + PHONE_SECONDARY.tel + '">' + PHONE_SECONDARY.display + '</a><br>' +
-      '✉️ <a href="mailto:' + CONTACT_EMAIL + '">' + CONTACT_EMAIL + '</a>' +
+      '✉️ <a href="mailto:' + CONTACT.email + '">' + CONTACT.email + '</a>' +
       '<div class="mnm-wa-row">' + whatsappButtonsHtml() + '</div>'
     );
   }
 
-  const FALLBACK_HTML = contactSectionHtml(
-    'I want to make sure you get the perfect itinerary! For personalized assistance, ' +
-    'please reach out to our travel experts directly:'
-  );
+  // Functions, not constants: contact details can arrive after load.
+  function fallbackHtml() {
+    return contactSectionHtml(
+      'I want to make sure you get the perfect itinerary! For personalized assistance, ' +
+      'please reach out to our travel experts directly:'
+    );
+  }
 
-  const WHATSAPP_HTML =
-    "Great choice — WhatsApp is the fastest way to reach our travel experts! 💬 " +
-    "Tap a number below to start chatting. It opens WhatsApp in a new tab, " +
-    "so your place on the site is kept:" +
-    '<div class="mnm-wa-row">' + whatsappButtonsHtml() + '</div>';
+  function whatsappHtml() {
+    return "Great choice — WhatsApp is the fastest way to reach our travel experts! 💬 " +
+      "Tap a number below to start chatting. It opens WhatsApp in a new tab, " +
+      "so your place on the site is kept:" +
+      '<div class="mnm-wa-row">' + whatsappButtonsHtml() + '</div>';
+  }
 
   const THANKS_REPLY = "Wonderful! 🌟 I'm glad I could help. Is there anything else you'd like to explore?";
 
@@ -185,7 +219,10 @@
       category: 'support',
       question: 'How can I contact a human expert?',
       keywords: ['contact', 'email', 'phone', 'call', 'number', 'whatsapp', 'human', 'agent', 'expert', 'person', 'talk', 'speak', 'support', 'concierge', 'office', 'address', 'delhi', 'reach'],
-      answer: "Our travel experts are one message away: 📞 +91-11-35919499 or +91-11-35537525 · ✉️ concierge@mnmtravels.com. Based in Delhi, India, we typically reply within one business day. We'd love to plan your next adventure!"
+      get answer() {
+        return "Our travel experts are one message away: 📞 " + PHONE_PRIMARY.display + " or " + PHONE_SECONDARY.display +
+          " · ✉️ " + CONTACT.email + ". Based in Delhi, India, we typically reply within one business day. We'd love to plan your next adventure!";
+      }
     }
   ];
 
@@ -380,15 +417,15 @@
   const ICON_SEND = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
 
   const WIDGET_TEMPLATE =
-    '<button class="mnm-launcher" type="button" aria-label="Chat with the MNM Concierge" aria-expanded="false">' +
+    '<button class="mnm-launcher" type="button" aria-label="Chat with MNM Travel Assistant" aria-expanded="false">' +
       ICON_CHAT +
       '<span class="mnm-launcher-badge">1</span>' +
     '</button>' +
-    '<section class="mnm-panel" role="dialog" aria-label="MNM Concierge chat assistant">' +
+    '<section class="mnm-panel" role="dialog" aria-label="MNM Travel Assistant chat">' +
       '<header class="mnm-header">' +
         '<div class="mnm-header-avatar" aria-hidden="true">M</div>' +
         '<div class="mnm-header-text">' +
-          '<div class="mnm-header-title">MNM Concierge</div>' +
+          '<div class="mnm-header-title">MNM Travel Assistant</div>' +
           '<div class="mnm-header-sub"><span class="mnm-online-dot"></span>Online &middot; replies instantly</div>' +
         '</div>' +
         '<button class="mnm-close" type="button" aria-label="Close chat">' + ICON_CLOSE + '</button>' +
@@ -398,7 +435,7 @@
         '<input class="mnm-input" type="text" placeholder="Type your question…" maxlength="500" autocomplete="off" aria-label="Type your message" />' +
         '<button class="mnm-send" type="submit" aria-label="Send message">' + ICON_SEND + '</button>' +
       '</form>' +
-      '<div class="mnm-footer">For bookings &amp; personalised quotes &rarr; <a href="mailto:concierge@mnmtravels.com">concierge@mnmtravels.com</a></div>' +
+      '<div class="mnm-footer">For bookings &amp; personalised quotes &rarr; <a class="mnm-footer-mail" href="mailto:sales@mnmtravels.in">sales@mnmtravels.in</a></div>' +
     '</section>';
 
   let rootEl = null;
@@ -532,7 +569,7 @@
   function showTyping() {
     const typing = document.createElement('div');
     typing.className = 'mnm-msg mnm-msg-bot mnm-typing';
-    typing.setAttribute('aria-label', 'MNM Concierge is typing');
+    typing.setAttribute('aria-label', 'MNM Travel Assistant is typing');
     typing.innerHTML =
       '<div class="mnm-msg-avatar" aria-hidden="true">M</div>' +
       '<div class="mnm-msg-bubble">' +
@@ -579,7 +616,7 @@
   /** Human handoff: exact fallback message + Back to Main Menu. */
   function showFallback() {
     state.view = 'fallback';
-    addBotText(FALLBACK_HTML);
+    addBotText(fallbackHtml());
     addQuickReplies([
       { label: '💬 Chat on WhatsApp', action: { type: 'whatsapp' } },
       { label: '🔄 Back to Main Menu', action: { type: 'menu' } }
@@ -589,7 +626,7 @@
   /** WhatsApp path: both click-to-chat buttons, then easy ways back. */
   function showWhatsApp() {
     state.view = 'whatsapp';
-    addBotText(WHATSAPP_HTML);
+    addBotText(whatsappHtml());
     addQuickReplies([
       { label: '📞 Contact Support', action: { type: 'support' } },
       { label: '🔄 Back to Main Menu', action: { type: 'menu' } }

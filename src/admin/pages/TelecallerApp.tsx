@@ -199,7 +199,7 @@ We would love to walk you through the day-by-day experience. Are you available f
 
 Warmest regards,
 MNM Luxury Concierge Team
-concierge@mnmtravels.com | +91 98152 97280`;
+sales@mnmtravels.in | +91-8800666299`;
 
         handleUpdateFollowUpEmail(generatedFallback);
         setActionNotice({

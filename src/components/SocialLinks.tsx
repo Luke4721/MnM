@@ -43,7 +43,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     name: 'Facebook',
     ariaLabel: 'Facebook',
-    href: 'https://www.facebook.com/share/1DjLJ112BB/',
+    href: 'https://www.facebook.com/monksandmonkeys.travels',
     icon: (size = 18) => (
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -65,7 +65,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     name: 'YouTube',
     ariaLabel: 'YouTube',
-    href: 'https://youtube.com/@monksandmonkeystravels?si=200OlrPcBr_-ddwj',
+    href: 'https://youtube.com/@monks_n_monkeys.travels',
     icon: (size = 18) => (
       <svg
         xmlns="http://www.w3.org/2000/svg"

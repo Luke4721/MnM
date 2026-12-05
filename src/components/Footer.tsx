@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Camera } from 'lucide-react';
 import { SocialLinks } from './SocialLinks';
@@ -13,6 +13,29 @@ const GALLERY_STRIP_IMAGES = [
 ];
 
 export const Footer: React.FC = () => {
+  const [subEmail, setSubEmail] = useState('');
+  const [subStatus, setSubStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+
+  // Newsletter signups go through /api/contact: saved as a lead and emailed to the sales desk
+  const handleSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (subStatus === 'sending') return;
+    setSubStatus('sending');
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'Newsletter Subscriber', email: subEmail, newsletter: true }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || data.success === false) throw new Error(data.error || 'Failed');
+      setSubStatus('done');
+      setSubEmail('');
+    } catch {
+      setSubStatus('error');
+    }
+  };
+
   return (
     <footer className="bg-[#f9f8f4] dark:bg-zinc-950 pt-24">
       {/* Newsletter */}
@@ -30,19 +53,43 @@ export const Footer: React.FC = () => {
           offers into your inbox!
         </h2>
 
-        <div className="relative max-w-lg mx-auto bg-white dark:bg-zinc-900 rounded-full shadow-xl flex items-center p-2 mt-12 border border-gray-100 dark:border-zinc-800 z-10">
+        <form
+          onSubmit={handleSubscribe}
+          className="relative max-w-lg mx-auto bg-white dark:bg-zinc-900 rounded-full shadow-xl flex items-center p-2 mt-12 border border-gray-100 dark:border-zinc-800 z-10"
+        >
           <input
             type="email"
+            required
+            value={subEmail}
+            onChange={(e) => {
+              setSubEmail(e.target.value);
+              if (subStatus !== 'idle') setSubStatus('idle');
+            }}
+            aria-label="Email address"
             placeholder="Enter your email address"
             className="flex-1 bg-transparent border-none outline-none pl-6 text-gray-900 dark:text-white placeholder-gray-400 text-sm"
           />
-          <button className="bg-transparent text-gray-900 dark:text-white font-bold text-xs uppercase tracking-widest px-6 py-3 hover:text-[#D97736] transition-colors flex items-center gap-2 cursor-pointer">
+          <button
+            type="submit"
+            disabled={subStatus === 'sending'}
+            className="bg-transparent text-gray-900 dark:text-white font-bold text-xs uppercase tracking-widest px-6 py-3 hover:text-[#D97736] transition-colors flex items-center gap-2 cursor-pointer disabled:opacity-60"
+          >
             <span className="w-4 h-4 rounded-full border border-current flex items-center justify-center shrink-0">
               <ArrowRight size={10} />
             </span>
-            SUBSCRIBE
+            {subStatus === 'sending' ? 'SENDING...' : 'SUBSCRIBE'}
           </button>
-        </div>
+        </form>
+        {subStatus === 'done' && (
+          <p role="status" className="text-sm text-green-600 mt-4 z-10 relative">
+            Thank you for subscribing! We'll send you our best travel offers.
+          </p>
+        )}
+        {subStatus === 'error' && (
+          <p role="alert" className="text-sm text-red-600 mt-4 z-10 relative">
+            Something went wrong. Please try again in a moment.
+          </p>
+        )}
         <p className="text-xs text-gray-400 mt-6 z-10 relative">
           We are committed to protecting your{' '}
           <Link to="#" className="underline hover:text-[#D97736]">
