@@ -48,6 +48,21 @@
 
 <body>
   <div id="root"></div>
+
+  <!-- The Trip India verified-business badge. Kept in the static HTML (outside the React
+       root) so their verifier can see it on every page without running JavaScript. -->
+  <div style="display:flex;justify-content:center;padding:16px 0 24px;background:#1a1a1a">
+    <a href="https://thetripindia.com/b/monks-and-monkeys-travels-p-ltd" rel="follow" class="tti-partner" data-tti-token="0f036d617d0552fc41c6e3fa7a33afb1">
+      <span class="tti-partner__mark">🛡️ Verified Business with <span class="tti-partner__brand">The Trip India</span></span>
+      <span class="tti-partner__rating">
+        <span class="tti-partner__stars"></span>
+        <span class="tti-partner__num"></span>
+        <span class="tti-partner__count"></span>
+      </span>
+    </a>
+  </div>
+  <script src="https://thetripindia.com/partner-badge.js?v=5" async></script>
+
   <script type="module" src="/src/main.tsx"></script>
 
   <!-- MNM Concierge chatbot (100% client-side, menu-driven FAQ assistant) -->
