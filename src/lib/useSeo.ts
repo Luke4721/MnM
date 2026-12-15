@@ -38,7 +38,7 @@ export function useSeo(seo: SeoTags): void {
     document.title = title;
 
     const created: Element[] = [];
-    // The build writes page schema into the static HTML for crawlers without JS (scripts/seo-static.mjs);
+    // The build writes page schema into the static HTML for crawlers without JS (server/seo-static.mjs);
     // drop it once this hook supplies the same data, so schema is not duplicated.
     if (jsonLd) document.head.querySelectorAll('script[data-static-jsonld="replace"]').forEach((el) => el.remove());
     const setMeta = (selector: string, attrs: Record<string, string>, content: string) => {

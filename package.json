@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node server/sync-db.mjs && tsc -b && vite build && node scripts/seo-static.mjs",
+    "build": "node server/sync-db.mjs && tsc -b && vite build && node server/seo-static.mjs",
     "lint": "oxlint",
     "check:secrets": "node scripts/check-secrets.mjs",
     "preview": "vite preview",
