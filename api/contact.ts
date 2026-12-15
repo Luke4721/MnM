@@ -5,6 +5,8 @@ const ENQUIRIES_API_URL =
 // concierge@mnmtravels.com has no mailbox (bounced), so default to the sales desk
 const FALLBACK_CONCIERGE_EMAIL = 'sales@mnmtravels.in';
 const DOMESTIC_LEADS_EMAIL = 'tour@mnmtravels.in';
+// Enquiries from visitors using the Russian version of the site
+const RUSSIAN_LEADS_EMAIL = 'zapros@mnmtravels.in';
 
 // Basic in-memory IP rate limiter: 10 requests per 60 seconds
 const ipRateMap = new Map<string, { count: number; expiresAt: number }>();
@@ -79,6 +81,7 @@ interface ContactPayload {
   packageName?: string;
   isInternational?: boolean;
   newsletter?: boolean;
+  language?: string;
   travelType?: string;
   budget?: string;
   travelers?: string;
@@ -216,7 +219,10 @@ export default async function handler(
     let emailSent = false;
     if (resendApiKey) {
       try {
-        const recipient = isNewsletter
+        const isRussian = body.language === 'ru';
+        const recipient = isRussian
+          ? RUSSIAN_LEADS_EMAIL
+          : isNewsletter
           ? FALLBACK_CONCIERGE_EMAIL
           : packageName
           ? body.isInternational
@@ -247,7 +253,7 @@ export default async function handler(
             from: process.env.RESEND_FROM_EMAIL || 'Monks & Monkeys <onboarding@resend.dev>',
             to: [recipient],
             reply_to: email || undefined,
-            subject: `New Trip Lead: ${name} (${packageName || destination || 'Travel Inquiry'})`,
+            subject: `${isRussian ? '[RU] ' : ''}New Trip Lead:${name} (${packageName || destination || 'Travel Inquiry'})`,
             html: emailBody,
           }),
         });

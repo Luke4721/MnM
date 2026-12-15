@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
 import initialRouting from '../data/support_routing.json';
+import { getSelectedLanguage } from '../lib/language';
 
 interface DestinationHandler {
   type: 'Inbound' | 'Outbound';
@@ -69,6 +70,7 @@ export const ConciergeForm: React.FC = () => {
           destination: formData.destination,
           message: formData.message,
           assignedHelper,
+          language: getSelectedLanguage(),
           honeypot,
         }),
       });

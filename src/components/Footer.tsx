@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Camera } from 'lucide-react';
 import { SocialLinks } from './SocialLinks';
+import { getSelectedLanguage } from '../lib/language';
 
 const GALLERY_STRIP_IMAGES = [
   '/images/6b2bb97f0c1b6d7f2e78e37589eae965.jpg',
@@ -25,7 +26,7 @@ export const Footer: React.FC = () => {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: 'Newsletter Subscriber', email: subEmail, newsletter: true }),
+        body: JSON.stringify({ name: 'Newsletter Subscriber', email: subEmail, newsletter: true, language: getSelectedLanguage() }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === false) throw new Error(data.error || 'Failed');

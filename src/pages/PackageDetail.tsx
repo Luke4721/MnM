@@ -94,19 +94,23 @@ export const PackageDetail: React.FC = () => {
         '@type': 'Brand',
         name: 'Monks & Monkeys Travels',
       },
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'INR',
-        price: numericPrice,
-        priceValidUntil: pkg.expiryDate ? pkg.expiryDate.slice(0, 10) : undefined,
-        availability: 'https://schema.org/InStock',
-        url: canonicalUrl,
-        seller: {
-          '@type': 'Organization',
-          name: 'Monks & Monkeys Travels',
-          url: PUBLIC_SITE_URL,
+      // Google rejects an Offer with no price ("Missing field price" in Merchant listings),
+      // so packages priced "on request" get no offers block at all.
+      ...(numericPrice !== undefined && {
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'INR',
+          price: numericPrice,
+          priceValidUntil: pkg.expiryDate ? pkg.expiryDate.slice(0, 10) : undefined,
+          availability: 'https://schema.org/InStock',
+          url: canonicalUrl,
+          seller: {
+            '@type': 'Organization',
+            name: 'Monks & Monkeys Travels',
+            url: PUBLIC_SITE_URL,
+          },
         },
-      },
+      }),
     };
 
     if (pkg.rating) {
@@ -127,13 +131,15 @@ export const PackageDetail: React.FC = () => {
       description: cleanOverview || `${packageTitle} tour package by Monks & Monkeys Travels`,
       image: allImages,
       touristType: ['Traveler', 'Family', 'Couples', 'Solo', 'Group'],
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'INR',
-        price: numericPrice,
-        availability: 'https://schema.org/InStock',
-        url: canonicalUrl,
-      },
+      ...(numericPrice !== undefined && {
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'INR',
+          price: numericPrice,
+          availability: 'https://schema.org/InStock',
+          url: canonicalUrl,
+        },
+      }),
       provider: {
         '@type': 'Organization',
         name: 'Monks & Monkeys Travels',

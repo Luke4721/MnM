@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, User, Mail, Phone, CheckCircle } from 'lucide-react';
 import { createPortal } from 'react-dom';
+import { getSelectedLanguage } from '../lib/language';
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -44,6 +45,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({ isOpen, onClose, pac
           message,
           packageName: `${packageName}${variantName ? ' - ' + variantName : ''}`,
           isInternational,
+          language: getSelectedLanguage(),
           travelType,
           budget,
           travelers,
