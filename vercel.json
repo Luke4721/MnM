@@ -2984,7 +2984,27 @@
   },
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
+      "source": "/packages/:slug",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/category/:slug",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/admin/:path*",
+      "destination": "/app-shell.html"
+    },
+    {
+      "source": "/(pay|team|services|command-center|telecaller|company-brain)",
       "destination": "/app-shell.html"
     }
   ]

@@ -31,7 +31,7 @@ export const AdminLogin = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-colors text-black"
-              placeholder="Enter password (admin123)"
+              placeholder="Enter password"
             />
           </div>
           {error && <p className="text-red-500 text-sm">{error}</p>}

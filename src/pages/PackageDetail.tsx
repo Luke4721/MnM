@@ -113,15 +113,8 @@ export const PackageDetail: React.FC = () => {
       }),
     };
 
-    if (pkg.rating) {
-      productSchema.aggregateRating = {
-        '@type': 'AggregateRating',
-        ratingValue: pkg.rating,
-        reviewCount: pkg.reviewsCount || 1,
-        bestRating: 5,
-        worstRating: 1,
-      };
-    }
+    // No aggregateRating in the schema: the stored ratings are boilerplate (almost every package has 4.8/12, 4.8/15 or 4.5/100),
+    // and Google's structured-data rules require ratings to reflect real reviews. Add it back when real review data exists.
 
     // Schema: TouristTrip
     const touristTripSchema: Record<string, any> = {
