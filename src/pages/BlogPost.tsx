@@ -313,7 +313,8 @@ export const BlogPost: React.FC = () => {
   }, [blog, blogFaqs, shareUrl]);
 
   useSeo(blog ? {
-    title: `${blog.seo?.title || blog.title} | Monks & Monkeys Travels`,
+    // Some stored SEO titles already end in "| MONK & MONKEYS", which doubled the brand.
+    title: `${(blog.seo?.title || blog.title).replace(/\s*\|\s*MONKS?\s*(&|and)\s*MONKEYS.*$/i, '').trim()} | Monks & Monkeys Travels`,
     description: blog.seo?.description || truncateExcerpt(blog.excerpt, 158),
     keywords: blog.seo?.keywords,
     image: blog.seo?.ogImage || blog.featuredImage,
