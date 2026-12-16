@@ -13,6 +13,7 @@ const devApiRoutes: Record<string, string> = {
   '/api/contact': '/api/contact.ts',
   '/api/create-order': '/api/create-order.ts',
   '/api/verify-payment': '/api/verify-payment.ts',
+  '/api/admin/proxy': '/api/admin/proxy.ts',
   '/api/admin/login': '/api/admin/login.ts',
   '/api/admin/blogs': '/api/admin/blogs.ts',
   '/api/admin/blogs/version': '/api/admin/blogs/version.ts',
@@ -72,17 +73,9 @@ const devApiPlugin = (): Plugin => ({
 })
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, process.cwd(), '')
+export default defineConfig(() => {
   return {
     define: {
-      'process.env.REACT_APP_OPENROUTER_API_KEY': JSON.stringify(
-        env.REACT_APP_OPENROUTER_API_KEY ||
-        env.VITE_OPENROUTER_API_KEY ||
-        process.env.REACT_APP_OPENROUTER_API_KEY ||
-        process.env.VITE_OPENROUTER_API_KEY ||
-        ''
-      ),
       'process.env': {},
     },
     plugins: [react(), devApiPlugin(), committedConfigWarningPlugin()],

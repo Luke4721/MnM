@@ -1,3 +1,4 @@
+import { getAdminToken } from '../auth';
 import React, { useState } from 'react';
 import {
   Bot,
@@ -179,10 +180,7 @@ export const CompanyBrain: React.FC = () => {
 
     // Retrieve Vite environment variable
     const openRouterKey =
-      import.meta.env.VITE_OPENROUTER_KEY ||
-      import.meta.env.VITE_OPENROUTER_API_KEY ||
-      (typeof process !== 'undefined' && process.env?.REACT_APP_OPENROUTER_API_KEY) ||
-      '';
+      getAdminToken();
 
     // Compile documents into grounded context
     const contextText = MOCK_SOURCE_DOCUMENTS.map(
@@ -274,11 +272,11 @@ ${contextText}`;
       }
 
       // Live OpenRouter Fetch
-      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      const response = await fetch('/api/admin/proxy?to=openrouter', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${openRouterKey}`,
+          'x-admin-token': openRouterKey,
           'HTTP-Referer': window.location.origin || 'https://mnmtravels.com',
           'X-Title': 'MNM Company Brain',
         },

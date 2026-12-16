@@ -1,3 +1,4 @@
+import { getAdminToken } from '../auth';
 import React, { useState, useEffect, useMemo } from 'react';
 import { Mail, Search, Clock, RefreshCw, Phone, User } from 'lucide-react';
 import { PageHeader } from '../components/ui/PageHeader';
@@ -12,12 +13,12 @@ export const AdminInbox: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const API_URL =
-    'https://p86hnz1tyf.execute-api.us-east-1.amazonaws.com/prod/enquiries';
+    '/api/admin/proxy?to=enquiries';
 
   const fetchEnquiries = async () => {
     try {
       setLoading(true);
-      const res = await fetch(API_URL);
+      const res = await fetch(API_URL, { headers: { 'x-admin-token': getAdminToken() } });
       const data = await res.json();
       if (Array.isArray(data)) {
         setEnquiries(data);

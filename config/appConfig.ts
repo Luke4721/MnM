@@ -13,13 +13,6 @@ const getEnv = (key: string, ...fallbackKeys: string[]): string | undefined => {
       if (process.env[fk]) return process.env[fk];
     }
   }
-  if (typeof import.meta !== 'undefined' && (import.meta as any)?.env) {
-    const metaEnv = (import.meta as any).env;
-    if (metaEnv[key]) return metaEnv[key];
-    for (const fk of fallbackKeys) {
-      if (metaEnv[fk]) return metaEnv[fk];
-    }
-  }
   return undefined;
 };
 

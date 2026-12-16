@@ -146,6 +146,7 @@ export default async function handler(
     try {
       const enqRes = await fetch('https://p86hnz1tyf.execute-api.us-east-1.amazonaws.com/prod/enquiries', {
         signal: AbortSignal.timeout(5000),
+        headers: process.env.ENQUIRIES_API_KEY ? { 'x-api-key': process.env.ENQUIRIES_API_KEY } : {},
       });
       if (enqRes.ok) {
         const enqData = await enqRes.json();

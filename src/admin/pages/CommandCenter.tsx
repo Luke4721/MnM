@@ -1,3 +1,4 @@
+import { getAdminToken } from '../auth';
 import React, { useState } from 'react';
 import {
   Users,
@@ -96,10 +97,7 @@ export const CommandCenter: React.FC = () => {
     setNotice(null);
 
     const apiKey =
-      import.meta.env.VITE_OPENROUTER_KEY ||
-      import.meta.env.VITE_OPENROUTER_API_KEY ||
-      (typeof process !== 'undefined' && process.env?.REACT_APP_OPENROUTER_API_KEY) ||
-      '';
+      getAdminToken();
 
     const formattedTasksText = tasks
       .map(
@@ -173,11 +171,11 @@ Audit Status: Escalated to Executive Operations Desk`;
       }
 
       // Live POST request to OpenRouter API
-      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      const response = await fetch('/api/admin/proxy?to=openrouter', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${apiKey}`,
+          'x-admin-token': apiKey,
           'HTTP-Referer': window.location.origin || 'https://mnmtravels.com',
           'X-Title': 'MNM Command Center',
         },

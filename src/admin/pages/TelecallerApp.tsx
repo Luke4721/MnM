@@ -1,3 +1,4 @@
+import { getAdminToken } from '../auth';
 import React, { useState } from 'react';
 import {
   PhoneCall,
@@ -154,10 +155,7 @@ export const TelecallerApp: React.FC = () => {
     setActionNotice(null);
 
     const apiKey =
-      import.meta.env.VITE_OPENROUTER_KEY ||
-      import.meta.env.VITE_OPENROUTER_API_KEY ||
-      (typeof process !== 'undefined' && process.env?.REACT_APP_OPENROUTER_API_KEY) ||
-      '';
+      getAdminToken();
 
     const promptText = `You are an elite, high-converting luxury travel concierge at MNM Travels.
 Write a personalized follow-up email to this prospect:
@@ -211,11 +209,11 @@ sales@mnmtravels.in | +91-8800666299`;
       }
 
       // Live POST request to OpenRouter API
-      const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      const response = await fetch('/api/admin/proxy?to=openrouter', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          Authorization: `Bearer ${apiKey}`,
+          'x-admin-token': apiKey,
           'HTTP-Referer': window.location.origin || 'https://mnmtravels.com',
           'X-Title': 'MNM Telecaller App',
         },
@@ -285,8 +283,7 @@ sales@mnmtravels.in | +91-8800666299`;
     setIsTriggeringCall(true);
     setActionNotice(null);
 
-    const bolnaKey = import.meta.env.VITE_BOLNA_KEY || '';
-    const bolnaAgentId = import.meta.env.VITE_BOLNA_AGENT_ID || 'bolna-telecaller-v1';
+    const bolnaKey = getAdminToken();
 
     // Format selected lead's phone number to strict E.164 (strips spaces and dashes, ensures leading '+')
     const rawPhone = selectedLead.phone || '';
@@ -296,7 +293,6 @@ sales@mnmtravels.in | +91-8800666299`;
       : (cleanPhone ? `+${cleanPhone}` : '');
 
     const payload = {
-      agent_id: bolnaAgentId,
       recipient_phone_number: formattedPhoneNumber,
       user_data: {
         lead_name: selectedLead.name,
@@ -310,10 +306,10 @@ sales@mnmtravels.in | +91-8800666299`;
         'Content-Type': 'application/json',
       };
       if (bolnaKey) {
-        headers['Authorization'] = `Bearer ${bolnaKey}`;
+        headers['x-admin-token'] = bolnaKey;
       }
 
-      const response = await fetch('https://api.bolna.ai/call', {
+      const response = await fetch('/api/admin/proxy?to=bolna', {
         method: 'POST',
         headers,
         body: JSON.stringify(payload),
