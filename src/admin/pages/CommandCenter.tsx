@@ -171,7 +171,7 @@ Audit Status: Escalated to Executive Operations Desk`;
       }
 
       // Live POST request to OpenRouter API
-      const response = await fetch('/api/admin/proxy?to=openrouter', {
+      const response = await fetch('/api/admin/login?to=openrouter', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

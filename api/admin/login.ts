@@ -1,5 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { adminToken, checkPassword } from '../../server/adminAuth.js';
+import proxy from '../../server/adminProxy.js';
 
 export default async function handler(req: IncomingMessage & { body?: unknown }, res: ServerResponse) {
   const send = (status: number, payload: unknown) => {
@@ -8,6 +9,8 @@ export default async function handler(req: IncomingMessage & { body?: unknown },
     res.setHeader('Cache-Control', 'no-store');
     res.end(JSON.stringify(payload));
   };
+  // ?to= shares this function: the Hobby plan caps a deployment at 12
+  if (req.url?.includes('?to=')) return proxy(req, res);
   if (req.method !== 'POST') return send(405, { error: 'Method Not Allowed' });
 
   let password: unknown;

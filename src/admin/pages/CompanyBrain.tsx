@@ -272,7 +272,7 @@ ${contextText}`;
       }
 
       // Live OpenRouter Fetch
-      const response = await fetch('/api/admin/proxy?to=openrouter', {
+      const response = await fetch('/api/admin/login?to=openrouter', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

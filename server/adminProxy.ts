@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { env } from 'node:process';
-import { isAdminRequest } from '../../server/adminAuth.js';
+import { isAdminRequest } from './adminAuth.js';
 
 // Admin-only pass-through, so provider keys never reach the browser.
 export default async function handler(req: IncomingMessage & { body?: unknown }, res: ServerResponse) {

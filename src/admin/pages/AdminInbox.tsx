@@ -13,7 +13,7 @@ export const AdminInbox: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
 
   const API_URL =
-    '/api/admin/proxy?to=enquiries';
+    '/api/admin/login?to=enquiries';
 
   const fetchEnquiries = async () => {
     try {

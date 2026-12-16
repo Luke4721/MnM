@@ -209,7 +209,7 @@ sales@mnmtravels.in | +91-8800666299`;
       }
 
       // Live POST request to OpenRouter API
-      const response = await fetch('/api/admin/proxy?to=openrouter', {
+      const response = await fetch('/api/admin/login?to=openrouter', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -309,7 +309,7 @@ sales@mnmtravels.in | +91-8800666299`;
         headers['x-admin-token'] = bolnaKey;
       }
 
-      const response = await fetch('/api/admin/proxy?to=bolna', {
+      const response = await fetch('/api/admin/login?to=bolna', {
         method: 'POST',
         headers,
         body: JSON.stringify(payload),

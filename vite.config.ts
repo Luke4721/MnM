@@ -13,7 +13,6 @@ const devApiRoutes: Record<string, string> = {
   '/api/contact': '/api/contact.ts',
   '/api/create-order': '/api/create-order.ts',
   '/api/verify-payment': '/api/verify-payment.ts',
-  '/api/admin/proxy': '/api/admin/proxy.ts',
   '/api/admin/login': '/api/admin/login.ts',
   '/api/admin/blogs': '/api/admin/blogs.ts',
   '/api/admin/blogs/version': '/api/admin/blogs/version.ts',
