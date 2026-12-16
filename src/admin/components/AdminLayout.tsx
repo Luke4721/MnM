@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, useLocation, Outlet } from 'react-router-dom';
-import { isAdminAuthenticated } from '../auth';
+import { isAdminAuthenticated, getAdminToken } from '../auth';
 import { AdminSidebar } from './layout/AdminSidebar';
 import { AdminHeader } from './layout/AdminHeader';
 import { ToastProvider } from '../context/ToastContext';
@@ -12,7 +12,7 @@ export const AdminLayout = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    if (!isAdminAuthenticated()) {
+    if ((!isAdminAuthenticated() || !getAdminToken())) {
       navigate('/admin/login');
     }
   }, [navigate, location]);
@@ -35,7 +35,7 @@ export const AdminLayout = () => {
     setMobileOpen(false);
   }, [location.pathname]);
 
-  if (!isAdminAuthenticated()) return null;
+  if ((!isAdminAuthenticated() || !getAdminToken())) return null;
 
   return (
     <ToastProvider>

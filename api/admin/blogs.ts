@@ -1,3 +1,4 @@
+import { isAdminRequest } from '../../server/adminAuth.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -82,7 +83,6 @@ const AWS_SECRET_ACCESS_KEY = process.env.AWS_SECRET_ACCESS_KEY || '';
 const S3_BUCKET = process.env.S3_BUCKET || 'mnm-travels-images-105943719409-ap-south-1-an';
 const S3_REGION = process.env.S3_REGION || process.env.AWS_REGION || 'ap-south-1';
 const VERCEL_DEPLOY_WEBHOOK = process.env.VERCEL_DEPLOY_WEBHOOK || 'https://api.vercel.com/v1/integrations/deploy/prj_EvQWtmw17Bf4icqpqEplu8EilxRw/FZx1l4inJg';
-const ADMIN_API_TOKEN = process.env.ADMIN_API_TOKEN || process.env.VITE_ADMIN_API_TOKEN || 'mnm_admin_secure_token_2026';
 
 function getS3Client(): S3Client {
   return new S3Client({
@@ -149,11 +149,7 @@ async function getBlogs(): Promise<any[]> {
 }
 
 function verifyAdminAuth(req: IncomingMessage): void {
-  const expectedToken = ADMIN_API_TOKEN;
-  const headerToken = req.headers['x-admin-token'];
-  const token = Array.isArray(headerToken) ? headerToken[0] : headerToken;
-
-  if (!token || token !== expectedToken) {
+  if (!isAdminRequest(req)) {
     throw new HttpError(401, 'Unauthorized: missing or invalid x-admin-token header.');
   }
 }

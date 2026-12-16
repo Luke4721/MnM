@@ -33,10 +33,6 @@ export const VERCEL_DEPLOY_WEBHOOK: string =
   getEnv('VERCEL_DEPLOY_WEBHOOK') ??
   'https://api.vercel.com/v1/integrations/deploy/prj_EvQWtmw17Bf4icqpqEplu8EilxRw/FZx1l4inJg';
 
-export const ADMIN_API_TOKEN: string =
-  getEnv('ADMIN_API_TOKEN', 'VITE_ADMIN_API_TOKEN') ??
-  'mnm_admin_secure_token_2026';
-
 export const PUBLIC_SITE_URL: string =
   getEnv('PUBLIC_SITE_URL', 'VITE_SITE_URL') ??
   'https://www.mnmtravels.com';
@@ -53,7 +49,6 @@ export default {
   S3_BUCKET,
   S3_REGION,
   VERCEL_DEPLOY_WEBHOOK,
-  ADMIN_API_TOKEN,
   PUBLIC_SITE_URL,
   CONTACT_EMAIL,
   PACKAGES_API_URL,

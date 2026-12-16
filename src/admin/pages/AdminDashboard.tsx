@@ -1,3 +1,4 @@
+import { getAdminToken } from '../auth';
 import React, { useState, useEffect, useMemo } from 'react';
 import {
   MessageCircle,
@@ -33,7 +34,7 @@ export const AdminDashboard: React.FC = () => {
     try {
       if (isManual) setLoading(true);
       setError(null);
-      const res = await fetch('/api/admin/stats/dashboard');
+      const res = await fetch('/api/admin/stats/dashboard', { headers: { 'x-admin-token': getAdminToken() } });
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}: Failed to fetch dashboard statistics`);
       }

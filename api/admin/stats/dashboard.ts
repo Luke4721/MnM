@@ -1,3 +1,4 @@
+import { isAdminRequest } from '../../../server/adminAuth.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -108,6 +109,8 @@ export default async function handler(
       if (res.setHeader) res.setHeader('Allow', 'GET');
       throw new HttpError(405, 'Method Not Allowed. Use GET.');
     }
+
+    if (!isAdminRequest(req)) throw new HttpError(401, 'Unauthorized');
 
     // 1. Fetch Blogs Count from in-memory cached blogs
     let totalBlogs = 600;

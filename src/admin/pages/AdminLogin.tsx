@@ -7,9 +7,9 @@ export const AdminLogin = () => {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (loginAdmin(password)) {
+    if (await loginAdmin(password)) {
       navigate('/admin/dashboard');
     } else {
       setError('Invalid password');

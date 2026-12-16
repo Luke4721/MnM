@@ -1,10 +1,10 @@
+import { isAdminRequest } from '../../server/adminAuth.js';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { S3Client, DeleteObjectCommand } from '@aws-sdk/client-s3';
 const AWS_ACCESS_KEY_ID = process.env.AWS_ACCESS_KEY_ID || '';
 const AWS_SECRET_ACCESS_KEY = process.env.AWS_SECRET_ACCESS_KEY || '';
 const S3_BUCKET = process.env.S3_BUCKET || 'mnm-travels-images-105943719409-ap-south-1-an';
 const S3_REGION = process.env.S3_REGION || process.env.AWS_REGION || 'ap-south-1';
-const ADMIN_API_TOKEN = process.env.ADMIN_API_TOKEN || process.env.VITE_ADMIN_API_TOKEN || 'mnm_admin_secure_token_2026';
 
 function getS3Client(): S3Client {
   return new S3Client({
@@ -74,10 +74,7 @@ export default async function handler(
       return sendJson(res, 405, { success: false, error: 'Use POST or DELETE to remove an image.' });
     }
 
-    const expectedToken = ADMIN_API_TOKEN;
-    const headerToken = req.headers['x-admin-token'];
-    const token = Array.isArray(headerToken) ? headerToken[0] : headerToken;
-    if (!token || token !== expectedToken) {
+    if (!isAdminRequest(req)) {
       return sendJson(res, 401, {
         success: false,
         error: 'Unauthorized: missing or invalid x-admin-token header.',

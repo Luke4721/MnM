@@ -13,6 +13,7 @@ const devApiRoutes: Record<string, string> = {
   '/api/contact': '/api/contact.ts',
   '/api/create-order': '/api/create-order.ts',
   '/api/verify-payment': '/api/verify-payment.ts',
+  '/api/admin/login': '/api/admin/login.ts',
   '/api/admin/blogs': '/api/admin/blogs.ts',
   '/api/admin/blogs/version': '/api/admin/blogs/version.ts',
   '/api/admin/upload-image': '/api/admin/upload-image.ts',
@@ -25,7 +26,7 @@ const committedConfigWarningPlugin = (): Plugin => ({
   name: 'committed-config-warning',
   buildStart() {
     console.log(
-      '[notice] Client bundle includes ADMIN_API_TOKEN and S3_BUCKET — this is expected under the committed-config pattern. Do not add AWS credentials to config/appConfig.ts.'
+      '[notice] Client bundle includes S3_BUCKET — this is expected under the committed-config pattern. Do not add AWS credentials to config/appConfig.ts.'
     );
   },
 })

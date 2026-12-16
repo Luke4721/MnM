@@ -36,14 +36,14 @@ export const AdminPortal: React.FC = () => {
   const [passwordInput, setPasswordInput] = useState('');
   const [authError, setAuthError] = useState('');
 
-  const handlePasswordLogin = (e: React.FormEvent) => {
+  const handlePasswordLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (loginAdmin(passwordInput)) {
+    if (await loginAdmin(passwordInput)) {
       setIsAuthenticated(true);
       setAuthError('');
       setPasswordInput('');
     } else {
-      setAuthError('Invalid admin password. Try Oncology@1857 or toggle Mock Auth.');
+      setAuthError('Invalid admin password.');
     }
   };
 
