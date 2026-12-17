@@ -1,6 +1,11 @@
 {
   "redirects": [
     {
+      "source": "/packages-package",
+      "destination": "/packages",
+      "permanent": true
+    },
+    {
       "source": "/blog/reiek-tourism-guide",
       "destination": "/blog/reiek-tourism-guide-2026-best-things-to-do-trekking-travel-tips",
       "permanent": true
@@ -3004,7 +3009,7 @@
       "destination": "/app-shell.html"
     },
     {
-      "source": "/(pay|team|services|command-center|telecaller|company-brain)",
+      "source": "/(pay|command-center|telecaller|company-brain)",
       "destination": "/app-shell.html"
     }
   ]

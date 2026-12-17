@@ -1,0 +1,13 @@
+{
+  "name": "Monks & Monkeys Travels",
+  "short_name": "MnM Travels",
+  "start_url": "/",
+  "display": "browser",
+  "icons": [
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ]
+}

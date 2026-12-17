@@ -193,6 +193,22 @@ pages.push({
   body: `<h1>Travel journal</h1><p>Destination guides, heritage deep-dives and travel tips for India and the world.</p>${li(blogs.map(blogLink))}`,
 });
 
+pages.push({
+  path: "/services",
+  title: `Holiday Ideas: Wildlife, Beaches, Heritage, Ayurveda & More | ${BRAND}`,
+  description: "Holiday ideas across India by travel style: adventure and wildlife, beaches, Ayurveda and yoga, the Buddhist circuit, forts and palaces, temples and more.",
+  ld: [{ keep: true, data: crumbLd([["Home", "/"], ["Holiday ideas", "/services"]]) }],
+  body: `<h1>Holiday ideas</h1>${readJson("src/data/agency_data.json").services.map((s) => `<h2>${esc(s.title)}</h2><p>${esc(s.desc)}</p>`).join("")}<p><a href="/packages">All tour packages</a></p>`,
+});
+
+pages.push({
+  path: "/team",
+  title: `Meet Our Team | ${BRAND}`,
+  description: "Meet the Delhi-based travel team behind Monks & Monkeys Travels, the people who plan and run our India and international tours.",
+  ld: [{ keep: true, data: crumbLd([["Home", "/"], ["Team", "/team"]]) }],
+  body: "<h1>Meet our team</h1><p>The passionate experts behind your unforgettable journeys.</p>",
+});
+
 for (const b of blogs) {
   const url = `${SITE}/blog/${b.slug}`;
   const desc = b.seo?.description || cut(plain(b.excerpt), 158);
@@ -298,7 +314,7 @@ for (const pg of pages) {
 // ---------- sitemap.xml ----------
 const day = (s) => (s || '').slice(0, 10) || undefined;
 const urls = [
-  ...['/', '/packages', '/about', '/contact', '/gallery', '/blog'].map((p) => ({ loc: p, lastmod: undefined, pr: p === '/' ? '1.0' : '0.8' })),
+  ...['/', '/packages', '/about', '/contact', '/gallery', '/blog', '/services', '/team'].map((p) => ({ loc: p, lastmod: undefined, pr: p === '/' ? '1.0' : '0.8' })),
   ...packages.filter((p) => pkgSlug(p)).map((p) => ({ loc: `/packages/${pkgSlug(p)}`, lastmod: day(p.updatedAt || p.createdAt), pr: '0.8' })),
   ...blogs.map((b) => ({ loc: `/blog/${b.slug}`, lastmod: day(b.updatedAt || b.publishedAt), pr: '0.6' })),
 ];
