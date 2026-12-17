@@ -1,0 +1,54 @@
+[
+  {
+    "slug": "couples",
+    "h1": "India tour packages for couples",
+    "title": "India Tour Packages for Couples | Monks & Monkeys Travels",
+    "description": "Trips for couples to Kerala, Kashmir, Goa, the Andamans and Sri Lanka, adjusted to your dates, hotels and pace by a Delhi tour operator working since 2008.",
+    "answer": "Good trips for couples from Monks & Monkeys Travels are the Kerala backwaters for slow days, Kashmir for mountains and lakes, Goa or the Andamans for beaches, and Sri Lanka for a short trip abroad. Most run 4 to 7 days, and each can be adjusted to your dates, hotels and budget.",
+    "packages": ["experience-the-magic-of-kerala", "kashmir-scenic-wonders-tour", "discover-the-beauty-of-goa", "andaman-dream-packages", "sri-lanka-heritage-beach-escape", "enchanting-kashmir-escape"],
+    "faqs": [
+      {"q": "Where should a couple go in India for a week?", "a": "For water and greenery choose Kerala, for mountains choose Kashmir, and for beaches choose Goa or the Andaman Islands."},
+      {"q": "Can we change the hotels or the route?", "a": "Yes. The packages are a starting point. Tell us your dates, preferred hotels, pace and budget and we will adjust the plan."},
+      {"q": "How do we get a price?", "a": "Send your dates and the package you like through the contact page and the team will reply with a quote."}
+    ]
+  },
+  {
+    "slug": "honeymoon",
+    "h1": "Honeymoon packages in India and nearby",
+    "title": "Honeymoon Packages: India & Sri Lanka | Monks & Monkeys Travels",
+    "description": "Honeymoon trips to Goa, Kashmir, Kerala, the Andamans and Sri Lanka, planned around your wedding dates, hotels and budget by a Delhi tour operator since 2008.",
+    "answer": "Monks & Monkeys Travels plans honeymoons in Goa and the Andamans for beaches, Kashmir for mountain scenery, Kerala for backwaters, and Sri Lanka for culture, hills and beach in one trip. Each itinerary can be changed to fit your wedding dates and budget.",
+    "packages": ["goa-honeymoon", "sri-lanka-honeymoon-journey-cultural-wonders-misty-highlands-beach-retreats", "kashmir-heaven-on-earth", "magic-kerala-backwaters", "andaman-nicobar", "tropical-goa"],
+    "faqs": [
+      {"q": "Do you have ready honeymoon itineraries?", "a": "Yes, including a Goa Honeymoon Tour and a Sri Lanka Honeymoon Journey. Other packages can be adapted into a honeymoon."},
+      {"q": "Should we choose India or Sri Lanka?", "a": "India suits couples who want one region in depth, such as Kerala or Kashmir. Sri Lanka suits couples who want cultural sites, hill country and beaches in about a week."},
+      {"q": "Can you add something special for the occasion?", "a": "Tell us what you have in mind when you enquire and we will check what the hotels on your route can arrange."}
+    ]
+  },
+  {
+    "slug": "solo-travellers",
+    "h1": "India tours for solo travellers",
+    "title": "India Tours for Solo Travellers | Monks & Monkeys Travels",
+    "description": "Planned India trips for people travelling alone: the Golden Triangle, Varanasi, Rishikesh, the Buddhist circuit and Kerala Ayurveda, from a Delhi tour operator.",
+    "answer": "For a first solo trip to India, the Golden Triangle (Delhi, Agra, Jaipur) is the simplest start. Solo travellers looking for something quieter often choose Haridwar and Rishikesh, a Kerala Ayurveda stay or the Buddhist circuit. Monks & Monkeys Travels can plan any of them for one person.",
+    "packages": ["golden-triangle-india", "haridwar-rishikesh", "kerala-ayurveda-wellness", "varanasi-spiritual-tour", "sacred-buddhist-circuit", "buddhist-circuit-tour-package"],
+    "faqs": [
+      {"q": "Can I book a trip for one person?", "a": "Yes. Tell us you are travelling alone when you enquire and we will quote for a single traveller."},
+      {"q": "What is a good first solo trip in India?", "a": "The Golden Triangle of Delhi, Agra and Jaipur. The distances are manageable and it covers the best-known sights."},
+      {"q": "I am a woman travelling alone. Can the trip be planned around that?", "a": "Tell us your preferences on hotels, transport and arrival times when you enquire, and we will take them into account in the itinerary and confirm what is possible before you book."}
+    ]
+  },
+  {
+    "slug": "families",
+    "h1": "Family tour packages in India",
+    "title": "Family Tour Packages in India | Monks & Monkeys Travels",
+    "description": "Family holidays in Rajasthan, Kashmir, Himachal, Kerala and Sikkim with the pace, rooms and route adjusted for children or grandparents. Delhi operator since 2008.",
+    "answer": "Popular family trips with Monks & Monkeys Travels are the Golden Triangle and Rajasthan for forts and palaces, Kashmir and Himachal for mountains, Kerala for backwaters, and Sikkim with Darjeeling for hill towns. The pace, rooms and stops can be adjusted for young children or grandparents.",
+    "packages": ["golden-triangle-india", "kashmir-complete-holiday-package", "scenic-himachal", "experience-the-magic-of-kerala", "rajasthan-heritage-tour", "sikkim-darjeeling"],
+    "faqs": [
+      {"q": "Which India trip is easiest with children?", "a": "Kerala and the Golden Triangle are usually the easiest, because they avoid high altitude and can be run at a relaxed pace."},
+      {"q": "Can we travel with grandparents?", "a": "Yes. Tell us about walking ability, diet and medical needs so the route and hotels can be planned around them. For high-altitude places, please check with a doctor first."},
+      {"q": "Can two or three families travel together?", "a": "Yes. Send us the number of adults and children and we will plan rooms and transport for the whole group."}
+    ]
+  }
+]

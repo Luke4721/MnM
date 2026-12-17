@@ -209,6 +209,21 @@ pages.push({
   body: "<h1>Meet our team</h1><p>The passionate experts behind your unforgettable journeys.</p>",
 });
 
+const audiences = readJson("src/data/audience_pages.json");
+for (const a of audiences) {
+  const picks = a.packages.map((s) => packages.find((p) => pkgSlug(p) === s)).filter(Boolean);
+  pages.push({
+    path: `/for/${a.slug}`,
+    title: a.title,
+    description: a.description,
+    ld: [
+      { replace: true, data: { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: a.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) } },
+      { keep: true, data: crumbLd([["Home", "/"], [a.h1, `/for/${a.slug}`]]) },
+    ],
+    body: `<h1>${esc(a.h1)}</h1><p>${esc(a.answer)}</p>${li(picks.map(pkgLink))}<h2>Common questions</h2>${a.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("")}<p><a href="/contact">Plan my trip</a></p>`,
+  });
+}
+
 for (const b of blogs) {
   const url = `${SITE}/blog/${b.slug}`;
   const desc = b.seo?.description || cut(plain(b.excerpt), 158);
@@ -315,6 +330,7 @@ for (const pg of pages) {
 const day = (s) => (s || '').slice(0, 10) || undefined;
 const urls = [
   ...['/', '/packages', '/about', '/contact', '/gallery', '/blog', '/services', '/team'].map((p) => ({ loc: p, lastmod: undefined, pr: p === '/' ? '1.0' : '0.8' })),
+  ...audiences.map((a) => ({ loc: `/for/${a.slug}`, lastmod: undefined, pr: '0.8' })),
   ...packages.filter((p) => pkgSlug(p)).map((p) => ({ loc: `/packages/${pkgSlug(p)}`, lastmod: day(p.updatedAt || p.createdAt), pr: '0.8' })),
   ...blogs.map((b) => ({ loc: `/blog/${b.slug}`, lastmod: day(b.updatedAt || b.publishedAt), pr: '0.6' })),
 ];
@@ -331,6 +347,7 @@ Contact: ${agency.contact.email}, ${agency.contact.phone}. Office: ${agency.cont
 ## Main pages
 - [Tour packages](${SITE}/packages): ${packages.length} domestic and international packages, customisable for couples, families, friends, solo travellers and business groups.
 - [Travel journal](${SITE}/blog): ${blogs.length} destination guides and travel tips.
+${audiences.map((a) => `- [${a.h1}](${SITE}/for/${a.slug}): ${a.answer}`).join('\n')}
 - [About us](${SITE}/about)
 - [Contact](${SITE}/contact)
 
