@@ -2973,6 +2973,10 @@
   ],
   "headers": [
     {
+      "source": "/(category/.*|command-center|telecaller|company-brain)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {
