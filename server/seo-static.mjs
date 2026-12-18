@@ -118,7 +118,7 @@ const orgLd = {
   areaServed: ['IN', 'Worldwide'],
   knowsLanguage: ['en', 'hi', 'ru'],
   sameAs: [
-    'https://www.instagram.com/monks_n_monkeys.travels',
+    'https://www.instagram.com/monksmonkeystravels',
     'https://www.facebook.com/monksandmonkeys.travels',
     'https://youtube.com/@monks_n_monkeys.travels',
     'https://thetripindia.com/b/monks-and-monkeys-travels-p-ltd',

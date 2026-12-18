@@ -264,7 +264,7 @@ export const AdminSettings: React.FC = () => {
               label="Instagram Profile URL"
               value={settings.instagram}
               onChange={(e) => handleChange('instagram', e.target.value)}
-              placeholder="https://www.instagram.com/monks_n_monkeys.travels"
+              placeholder="https://www.instagram.com/monksmonkeystravels"
               iconLeft={<Globe size={14} className="text-gray-400" />}
             />
             <Input
