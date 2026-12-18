@@ -78,7 +78,7 @@ export const Contact: React.FC = () => {
       });
   }, []);
 
-  const instagramUrl = settings.instagram || 'https://www.instagram.com/monksmonkeystravels';
+  const instagramUrl = settings.instagram || 'https://www.instagram.com/monks_n_monkeys.travels';
   const facebookUrl = settings.facebook || 'https://www.facebook.com/monksandmonkeys.travels';
   const youtubeUrl = settings.youtube || 'https://youtube.com/@monks_n_monkeys.travels';
 

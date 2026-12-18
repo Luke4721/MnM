@@ -19,7 +19,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     name: 'Instagram',
     ariaLabel: 'Instagram',
-    href: 'https://www.instagram.com/monksmonkeystravels',
+    href: 'https://www.instagram.com/monks_n_monkeys.travels',
     icon: (size = 18) => (
       <svg
         xmlns="http://www.w3.org/2000/svg"
